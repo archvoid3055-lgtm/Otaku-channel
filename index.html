@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otaku Channel | Premium Detailed Anime Reviews</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Core Theme Colors & Fonts (Violet & Dark Pink) --- */
+        :root {
+            --bg-color: #070409;         
+            --card-bg: #110915;          
+            --accent-pink: #ff4d80;      
+            --dark-pink: #991b41;        
+            --violet-glow: #7b2cbf;     
+            --text-main: #f5f0f6;        
+            --text-muted: #a392a8;       
+            
+            --font-logo: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+            --font-headings: 'Times New Roman', Times, serif;
+            --font-body: 'Tahoma', Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* --- Header & Raised Title Bar --- */
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 3px solid var(--accent-pink);
+            padding: 12px 15px; /* Reduced vertical padding to raise the bar */
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 25px rgba(255, 77, 128, 0.2);
+        }
+
+        /* Realistic Structural Torii Gate */
+        .torii-archway {
+            width: 74px;
+            height: 55px; /* Slightly scaled down to maximize screen space */
+            margin: 0 auto 4px auto; /* Tighter bottom margin to pull text up */
+            position: relative;
+        }
+
+        /* Top Curved Roof Beam */
+        .torii-archway .top-roof {
+            width: 100%;
+            height: 7px;
+            background: linear-gradient(to right, var(--dark-pink), var(--accent-pink), var(--dark-pink));
+            border-radius: 4px;
+            position: absolute;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        .torii-archway .top-roof::before, .torii-archway .top-roof::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            width: 9px;
+            height: 7px;
+            background-color: var(--dark-pink);
+        }
+        .torii-archway .top-roof::before { left: -2px; transform: rotate(-20deg); border-radius: 4px 0 0 2px; }
+        .torii-archway .top-roof::after { right: -2px; transform: rotate(20deg); border-radius: 0 4px 2px 0; }
+
+        /* Secondary Horizontal Tie Beam */
+        .torii-archway .tie-beam {
+            width: 84%;
+            height: 4px;
+            background: linear-gradient(to right, var(--dark-pink), var(--accent-pink), var(--dark-pink));
+            position: absolute;
+            top: 12px;
+            left: 8%;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+        }
+
+        /* Central Support Block */
+        .torii-archway .center-block {
+            width: 7px;
+            height: 9px;
+            background-color: #050206;
+            border: 1px solid var(--accent-pink);
+            position: absolute;
+            top: 6px;
+            left: calc(50% - 3.5px);
+        }
+
+        /* Main Pillars */
+        .torii-archway .pillars {
+            width: 60%;
+            height: 43px;
+            position: absolute;
+            bottom: 0;
+            left: 20%;
+            display: flex;
+            justify-content: space-between;
+        }
+        .torii-archway .pillar {
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to right, var(--dark-pink), var(--accent-pink));
+            position: relative;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.4);
+        }
+        .torii-archway .pillar-left { transform: rotate(1.5deg); }
+        .torii-archway .pillar-right { transform: rotate(-1.5deg); }
+
+        .torii-archway .pillar::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -3px;
+            width: 12px;
+            height: 5px;
+            background-color: #22122b;
+            border: 1px solid var(--violet-glow);
+            border-radius: 2px 2px 0 0;
+        }
+
+        /* Brand Typography */
+        header h1 {
+            font-family: var(--font-logo);
+            font-size: 2.2rem; /* Slighly compressed size for modern mobile balance */
+            color: var(--text-main);
+            letter-spacing: 2px;
+            line-height: 1.1;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+        }
+        header h1 span {
+            color: var(--accent-pink);
+            font-family: var(--font-logo);
+            text-shadow: 0 0 10px rgba(255, 77, 128, 0.4);
+        }
+
+        /* --- Container Layout --- */
+        .container {
+            max-width: 850px;
+            margin: 15px auto 35px auto; /* Reduced top margin to bring reviews closer to header */
+            padding: 0 20px;
+        }
+
+        /* --- Review Card Component --- */
+        .review-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid #23132d;
+            border-left: 5px solid var(--accent-pink);
+            margin-bottom: 40px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .review-header {
+            padding: 22px;
+            background: linear-gradient(180deg, rgba(123, 44, 191, 0.15) 0%, rgba(0,0,0,0) 100%);
+            border-bottom: 1px solid #23132d;
+        }
+
+        .anime-title {
+            font-family: var(--font-headings);
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .rating-badge {
+            background: linear-gradient(135deg, var(--dark-pink), var(--accent-pink));
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            box-shadow: 0 0 8px rgba(255, 77, 128, 0.3);
+        }
+
+        /* --- Body & Paragraphs --- */
+        .review-body {
+            padding: 22px;
+        }
+
+        .review-section {
+            margin-bottom: 24px;
+        }
+
+        .review-section h4 {
+            font-family: var(--font-headings);
+            color: var(--accent-pink);
+            margin-bottom: 8px;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px dashed var(--violet-glow);
+            padding-bottom: 3px;
+        }
+
+        .review-body p {
+            font-size: 0.95rem;
+            color: #e2dae6;
+            text-align: justify;
+        }
+
+        /* --- Verdict Footer --- */
+        .review-verdict {
+            background-color: rgba(7, 4, 9, 0.5);
+            padding: 18px 22px;
+            border-top: 1px solid #23132d;
+        }
+
+        .verdict-title {
+            font-family: var(--font-headings);
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: var(--accent-pink);
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 480px) {
+            header h1 { font-size: 1.9rem; }
+            .anime-title { font-size: 1.45rem; }
+            .review-body p { font-size: 0.92rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="torii-archway">
+            <div class="top-roof"></div>
+            <div class="center-block"></div>
+            <div class="tie-beam"></div>
+            <div class="pillars">
+                <div class="pillar pillar-left"></div>
+                <div class="pillar pillar-right"></div>
+            </div>
+        </div>
+        <h1>Otaku <span>Channel</span></h1>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. THE EMINENCE IN SHADOW -->
+        <article class="review-card">
+            <div class="review-header">
+                <h2 class="anime-title">The Eminence in Shadow</h2>
+                <div class="meta-info">
+                    <span><strong>Studio:</strong> Nexus</span>
+                    <span><strong>Genre:</strong> Dark Fantasy / Satire</span>
+                    <span class="rating-badge">9.2 / 10</span>
+                </div>
+            </div>
+            <div class="review-body">
+                <div class="review-section">
+                    <h4>The Narrative Execution</h4>
+                    <p>Cid Kagenou's deep-rooted chuunibyou delusions drive a narrative that functions as the absolute pinnacle of action-comedy subversion. The series masterfully balances two parallel universes: the intensely grim, dark fantasy world inhabited by the cult and the victimized population, and the entirely detached reality inside Cid’s mind where he believes he is just executing an elaborate, edgy roleplay script. The tension generated by this perpetual dramatic irony never grows stale, keeping the narrative brilliantly distinct from standard power-fantasy setups.</p>
+                </div>
+                <div class="review-section">
+                    <h4>Production & Technical Design</h4>
+                    <p>Studio Nexus pairs high-stakes kinetic choreography with a beautiful high-contrast aesthetic. The color styling handles shadows heavily, punctuating dark corridors with bright purple and neon lines. Sound design is treated with incredible reverence; the deliberate removal of all ambient tracks leading into the heavy, bass-boosted sonic shockwave of his signature 'I AM ATOMIC' art commands a terrifying and rewarding sensory experience.</p>
+                </div>
+            </div>
+            <div class="review-verdict">
+                <p class="verdict-title">Final Verdict</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">An exceptional masterpiece of execution that treats its own ridiculous joke with absolute, cinematic seriousness.</p>
+            </div>
+        </article>
+
+        <!-- 2. WITCH HAT ATELIER -->
+        <article class="review-card">
+            <div class="review-header">
+                <h2 class="anime-title">Witch Hat Atelier</h2>
+                <div class="meta-info">
+                    <span><strong>Studio:</strong> BUG FILMS</span>
+                    <span><strong>Genre:</strong> High Fantasy / Mystery</span>
+                    <span class="rating-badge">9.5 / 10</span>
+                </div>
+            </div>
+            <div class="review-body">
+                <div class="review-section">
+                    <h4>The Narrative Execution</h4>
+                    <p>The story follows Coco, an ordinary girl who accidentally uncovers the fundamental secret of magic—that it is drawn with ink rather than spoken—setting off a beautifully tragic chain of events. The world-building avoids traditional game-like magic rules, building a deeply textured societal system with complex dark undercurrents and severe political prejudices surrounding magical forbidden knowledge.</p>
+                </div>
+                <div class="review-section">
+                    <h4>Production & Technical Design</h4>
+                    <p>BUG FILMS delivers an astoundingly faithful translation of Kamome Shirahama’s intricate, classic ink-drawn art style. The line-art feels wonderfully alive, and the layout composition mimics the whimsical panels of high fantasy literature. The magical drawing sequences feel intensely tactile and fluid, turning standard spellcasting into a visual art masterclass.</p>
+                </div>
+            </div>
+            <div class="review-verdict">
+                <p class="verdict-title">Final Verdict</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">A mesmerizing fantasy epic that captures genuine wonder while maintaining a profound, layered thematic weight.</p>
+            </div>
+        </article>
+
+        <!-- 3. JUJUTSU KAISEN (SEASON 3) -->
+        <article class="review-card">
+            <div class="review-header">
+                <h2 class="anime-title">Jujutsu Kaisen (Culling Game Arc)</h2>
+                <div class="meta-info">
+                    <span><strong>Studio:</strong> MAPPA</span>
+                    <span><strong>Genre:</strong> Dark Fantasy / Battle Shounen</span>
+                    <span class="rating-badge">9.0 / 10</span>
+                </div>
+            </div>
+            <div class="review-body">
+                <div class="review-section">
+                    <h4>The Narrative Execution</h4>
+                    <p>Plunging directly into the ruthless, complex battle-royale known as the Culling Game, the plot becomes an intricate chess match of cursed techniques. Stripping away traditional academy elements, the story isolates Yuji, Megumi, and a cast of fascinating old-era sorcerers in desperate, tactical combat scenarios. Gege Akutami’s signature disregard for character safety keeps stakes unbelievably high.</p>
+                </div>
+                <div class="review-section">
+                    <h4>Production & Technical Design</h4>
+                    <p>MAPPA pushes their staff to an explosive baseline of kinetic experimentation. The animation leans into stylized realism, highlighting chaotic shifts in camera perspectives and heavy choreography. Complex rules like domain expansions are communicated through breathtaking abstract visual shifts and hyper-polished, visceral physics.</p>
+                </div>
+            </div>
+            <div class="review-verdict">
+                <p class="verdict-title">Final Verdict</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">An relentless showcase of tactical power mechanics and unmatched kinetic energy that structural battle shounen dreams are made of.</p>
+            </div>
+        </article>
+
+        <!-- 4. SAKAMOTO DAYS -->
+        <article class="review-card">
+            <div class="review-header">
+                <h2 class="anime-title">Sakamoto Days</h2>
+                <div class="meta-info">
+                    <span><strong>Studio:</strong> TMS Entertainment</span>
+                    <span><strong>Genre:</strong> Action / Comedy</span>
+                    <span class="rating-badge">10 / 10</span>
+                </div>
+            </div>
+            <div class="review-body">
+                <div class="review-section">
+                    <h4>The Narrative Execution</h4>
+                    <p>Taro Sakamoto, a legendary hitman who retired to marry and run a peaceful neighborhood convenience store, is constantly pulled back into the assassin underworld. The storytelling perfectly captures the contrast between Sakamoto’s wholesome, quiet fatherly duties and the absurdly high-lethal bounty hunters trying to take him down. It balances laugh-out-loud physical comedy with high-stakes underworld corporate lore.</p>
+                </div>
+                <div class="review-section">
+                    <h4>Production & Technical Design</h4>
+                    <p>The action direction is a masterclass in utilizing everyday environments and objects—like shopping carts, pens, and frozen meat—as instruments of deadly combat. The choreography transitions seamlessly across complex 3D tracking spaces with incredible perspective cuts, preserving the physics-defying momentum of the original manga panel work.</p>
+                </div>
+            </div>
+            <div class="review-verdict">
+                <p class="verdict-title">Final Verdict</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">A thrilling ride that serves as an absolute standard for modern environmental action choreography and comedic timing.</p>
+            </div>
+        </article>
+
+        <!-- 5. RE:ZERO (SEASON 4) -->
+        <article class="review-card">
+            <div class="review-header">
+                <h2 class="anime-title">Re:Zero (Season 4)</h2>
+                <div class="meta-info">
+                    <span><strong>Studio:</strong> White Fox</span>
+                    <span><strong>Genre:</strong> Dark Fantasy / Isekai / Psychological</span>
+                    <span class="rating-badge">9.3 / 10</span>
+                </div>
+            </div>
+            <div class="review-body">
+                <div class="review-section">
+                    <h4>The Narrative Execution</h4>
+                    <p>Subaru Natsuki’s agonizing journey reaches the treacherous desert towards the Pleiades Watchtower. The writing doubles down on deep psychological trauma, identity crises, and complex historical world puzzles. The narrative remains incredibly compelling by treating Subaru's Return by Death not as an easy cheat code, but as a severe emotional tax that tests the boundaries of sanity and trust.</p>
+                </div>
+                <div class="review-section">
+                    <h4>Production & Technical Design</h4>
+                    <p>White Fox retains their exceptional structural focus, often extending episode runtimes past the standard 24 minutes by cutting opening and ending sequences entirely. The soundscape uses silence and discordant chords to build immense, claustrophobic psychological tension, matching the gruesome, high-contrast visual presentation of Subaru's loops.</p>
+                </div>
+            </div>
+            <div class="review-verdict">
+                <p class="verdict-title">Final Verdict</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">A dark, emotional powerhouse that effortlessly cements its status as the most psychologically intricate isekai in the medium.</p>
+            </div>
+        </article>
+
+        <!-- 6. GACHIAKUTA -->
+        <article class="review-card">
+            <div class="review-header">
+                <h2 class="anime-title">Gachiakuta</h2>
+                <div class="meta-info">
+                    <span><strong>Studio:</strong> bones</span>
+                    <span><strong>Genre:</strong> Urban Fantasy / Action</span>
+                    <span class="rating-badge">8.9 / 10</span>
+                </div>
+            </div>
+            <div class="review-body">
+                <div class="review-section">
+                    <h4>The Narrative Execution</h4>
+                    <p>Framed for a crime he didn’t commit, Rudo is thrown into 'The Pit'—a colossal, toxic wasteland where the elite class dumps all their trash. The story thrives on theme-work involving societal neglect, value assignment, and vengeance, as Rudo aligns with 'Givers' who weaponize discarded items using their souls. The narrative burns with a raw, rebellious underdog fury.</p>
+                </div>
+                <div class="review-section">
+                    <h4>Production & Technical Design</h4>
+                    <p>Studio bones taps directly into a gritty, graffiti-inspired urban streetwear aesthetic. The character movements are hyper-stylized and loose, bursting with heavy ink strokes and volatile distortion lines during combat. The visual transformation of trash into explosive, elegant weapons is carried out with exceptional creative flair.</p>
+                </div>
+            </div>
+            <div class="review-verdict">
+                <p class="verdict-title">Final Verdict</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">A visually striking punk-rock battle series that converts an aggressive premise into pure, stylized animated gold.</p>
+            </div>
+        </article>
+
+        <!-- 7. FRIEREN: BEYOND JOURNEY'S END (SEASON 2) -->
+        <article class="review-card">
+            <div class="review-header">
+                <h2 class="anime-title">Frieren: Beyond Journey's End (Season 2)</h2>
+                <div class="meta-info">
+                    <span><strong>Studio:</strong> Madhouse</span>
+                    <span><strong>Genre:</strong> High Fantasy / Slice of Life</span>
+                    <span class="rating-badge">9.7 / 10</span>
+                </div>
+            </div>
+            <div class="review-body">
+                <div class="review-section">
+                    <h4>The Narrative Execution</h4>
+                    <p>Following the conclusion of the First-Class Mage Exam, Frieren, Fern, and Stark continue their slow journey northward to Aureole. The narrative masterfully maintains its melancholic, slow-paced exploration of time, legacy, and human connection. Short episodic vignettes are woven perfectly with deep character growth, examining how simple interactions echo across centuries.</p>
+                </div>
+                <div class="review-section">
+                    <h4>Production & Technical Design</h4>
+                    <p>Madhouse maintains an unprecedented level of artistic excellence. Environmental background art looks like lush classical oil paintings, and the musical score pairs orchestral strings with traditional folk instruments to evoke immense nostalgia. When combat happens, the sudden shift to massive scale, fluid particle effects, and weight dynamics is jaw-dropping.</p>
+                </div>
+            </div>
+            <div class="review-verdict">
+                <p class="verdict-title">Final Verdict</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">An emotionally profound, flawless fantasy that continues to redefine how anime can portray quiet, intimate human moments.</p>
+            </div>
+        </article>
+
+        <!-- 8. NIPPON SANGOKU -->
+        <article class="review-card">
+            <div class="review-header">
+                <h2 class="anime-title">Nippon Sangoku</h2>
+                <div class="meta-info">
+                    <span><strong>Studio:</strong> Wit Studio</span>
+                    <span><strong>Genre:</strong> Political Thriller / Military</span>
+                    <span class="rating-badge">8.8 / 10</span>
+                </div>
+            </div>
+            <div class="review-body">
+                <div class="review-section">
+                    <h4>The Narrative Execution</h4>
+                    <p>Set in a post-apocalyptic future where Japan has collapsed into three warring nation-states following cataclysmic disasters, the plot centers on tactical genius Genba Sadajima. This is a cold, calculated political thriller relying heavily on grand strategy, ideological warfare, and military logistics. The dialogue acts as a deadly battlefield where wit and manipulation shape the borders of nations.</p>
+                </div>
+                <div class="review-section">
+                    <h4>Production & Technical Design</h4>
+                    <p>Wit Studio adopts a sharp, muted color palette that evokes a gritty sense of realism. The focus rests on vast geographical map layouts, massive troop formations, and tense political chamber standoffs. Character designs are stark and grounded, utilizing intense close-up framing to amplify internal emotional conflict and deceit.</p>
+                </div>
+            </div>
+            <div class="review-verdict">
+                <p class="verdict-title">Final Verdict</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">A masterful, high-iq political drama that serves as a breath of fresh air for fans seeking deep tactical and societal world-building.</p>
+            </div>
+        </article>
+
+        <!-- 9. DAEMONS OF THE SHADOW REALM -->
+        <article class="review-card">
+            <div class="review-header">
+                <h2 class="anime-title">Daemons of the Shadow Realm</h2>
+                <div class="meta-info">
+                    <span><strong>Studio:</strong> bones</span>
+                    <span><strong>Genre:</strong> Supernatural / Adventure</span>
+                    <span class="rating-badge">9.0 / 10</span>
+                </div>
+            </div>
+            <div class="review-body">
+                <div class="review-section">
+                    <h4>The Narrative Execution</h4>
+                    <p>Created by Hiromu Arakawa (creator of Fullmetal Alchemist), the narrative chronicles Yuru and his twin sister Asa, who find themselves targets in a war between factions controlling powerful supernatural entities called Daemons. The pacing features a masterfully controlled layout, dropping massive ideological plot twists early on while anchoring everything in deep, character-focused core dynamics.</p>
+                </div>
+                <div class="review-section">
+                    <h4>Production & Technical Design</h4>
+                    <p>The creature designs are a distinct highlight; Daemons are rendered with distinct, supernatural weight, ranging from floating gargantuan hands to traditional stone spirits. Bones manages crisp, deliberate fight sequences where the battlefield rules require utilizing both human tactics and unique daemon contracts in tandem.</p>
+                </div>
+            </div>
+            <div class="review-verdict">
+                <p class="verdict-title">Final Verdict</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">A thrilling supernatural adventure backed by elite narrative blueprints and immensely creative creature systems.</p>
+            </div>
+        </article>
+
+        <!-- 10. HELL'S PARADISE (SEASON 2) -->
+        <article class="review-card">
+            <div class="review-header">
+                <h2 class="anime-title">Hell's Paradise (Season 2)</h2>
+                <div class="meta-info">
+                    <span><strong>Studio:</strong> MAPPA</span>
+                    <span><strong>Genre:</strong> Dark Fantasy / Action</span>
+                    <span class="rating-badge">8.7 / 10</span>
+                </div>
+            </div>
+            <div class="review-body">
+                <div class="review-section">
+                    <h4>The Narrative Execution</h4>
+                    <p>The search for the Elixir of Life on the shifting island of Kotaku grows far more dangerous as a second, ruthless wave of executioners and ninjas lands on the shores. The storytelling shifts cleanly into examining 'Tao'—the life-force magic system—creating balanced, high-stakes tactical combinations between surviving criminals, their assigned samurais, and the immortal Tensen entities.</p>
+                </div>
+                <div class="review-section">
+                    <h4>Production & Technical Design</h4>
+                    <p>The art team thrives by clashing hyper-vibrant, grotesque floral and religious imagery against brutal, blood-spattered sword fights. The fight animations are rapid and impactful, effectively capturing the mental and physical fatigue weighing heavily on the characters as the island slowly consumes them.</p>
+                </div>
+            </div>
+            <div class="review-verdict">
+                <p class="verdict-title">Final Verdict</p>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">A beautifully morbid, action-heavy continuation that masterfully deepens its mystic power structure and dark survival elements.</p>
+            </div>
+        </article>
+
+    </div>
+
+</body>
+</html>
